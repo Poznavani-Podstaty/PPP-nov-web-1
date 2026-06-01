@@ -1,0 +1,42 @@
+---
+import { getCollection } from "astro:content";
+import ContentLayout from "@layouts/ContentLayout.astro";
+import LectureCard from "@components/LectureCard.astro";
+import QuoteCard from "@components/QuoteCard.astro";
+
+const lectures = (await getCollection("lectures"))
+  .filter((lecture) => lecture.data.level === "start")
+  .sort((a, b) => (a.data.number || 999) - (b.data.number || 999))
+  .slice(0, 5);
+const quotes = (await getCollection("quotes")).slice(0, 2);
+---
+
+<ContentLayout
+  title="Začni zde"
+  eyebrow="Průvodce pro nováčky"
+  description="Krátká cesta pro člověka, který o Poznávání podstaty slyší poprvé a chce pochopit, co si z projektu odnést."
+>
+  <h2>Co je Poznávání podstaty?</h2>
+  <p>
+    Poznávání podstaty je prostor pro přemýšlení o člověku, společnosti a budoucnosti.
+    Nejde o rychlé odpovědi ani jednoduchá hesla. Cílem je učit se rozlišovat,
+    co je podstatné, jak spolu věci souvisí a jak z poznání dělat praktické kroky.
+  </p>
+
+  <h2>Jak s obsahem pracovat?</h2>
+  <ol>
+    <li><strong>Neber nic slepě.</strong> Ověřuj, zpochybňuj a hledej protiargumenty.</li>
+    <li><strong>Hledej souvislosti.</strong> Jedna přednáška často navazuje na jiné myšlenky.</li>
+    <li><strong>Převáděj myšlenky do života.</strong> Smysl není jen pochopit, ale kultivovat jednání.</li>
+  </ol>
+
+  <h2>Doporučené první kroky</h2>
+  <div class="not-prose mt-6 grid gap-5 md:grid-cols-2">
+    {lectures.map((lecture) => <LectureCard lecture={lecture} />)}
+  </div>
+
+  <h2>Nemáš čas? Začni citátem.</h2>
+  <div class="not-prose mt-6 grid gap-5 md:grid-cols-2">
+    {quotes.map((quote) => <QuoteCard quote={quote} />)}
+  </div>
+</ContentLayout>

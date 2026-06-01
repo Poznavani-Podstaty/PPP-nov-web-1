@@ -1,0 +1,15 @@
+---
+interface Props {
+  topic: any;
+}
+const { topic } = Astro.props;
+const data = topic.data;
+---
+
+<article class="card group p-6">
+  <h3 class="text-2xl font-bold group-hover:text-gold">
+    <a href={`/temata/${data.slug}/`} class="no-underline">{data.title}</a>
+  </h3>
+  <p class="mt-3 leading-7 text-ink/70">{data.description}</p>
+  <a href={`/temata/${data.slug}/`} class="mt-5 inline-block font-semibold no-underline text-blue hover:text-gold">Prozkoumat téma →</a>
+</article>

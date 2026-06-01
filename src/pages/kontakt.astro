@@ -1,0 +1,38 @@
+---
+import ContentLayout from "@layouts/ContentLayout.astro";
+import { siteConfig } from "@data/siteConfig";
+---
+
+<ContentLayout
+  title="Kontakt"
+  eyebrow="Zpětná vazba"
+  description="Napiš otázku, připomínku, nesouhlas, námět na přednášku nebo reakci k citátu."
+>
+  <h2>Napiš nám</h2>
+  <p>
+    Pro první verzi webu je kontakt jednoduchý. Kliknutím na tlačítko se otevře e-mailová aplikace.
+    Později je možné přidat formulář, komentáře přes GitHub Discussions nebo newsletter.
+  </p>
+
+  <p>
+    <a class="btn-primary no-underline" href={`mailto:${siteConfig.email}?subject=Zpětná vazba k PPP`}>
+      Poslat e-mail
+    </a>
+  </p>
+
+  <h2>Další odkazy</h2>
+  <ul>
+    {siteConfig.socials.map((item) => (
+      <li><a href={item.href} target="_blank" rel="noreferrer">{item.label}</a></li>
+    ))}
+  </ul>
+
+  <h2>Co můžeš poslat?</h2>
+  <ul>
+    <li>otázku k přednášce,</li>
+    <li>nesouhlas nebo protiargument,</li>
+    <li>návrh tématu,</li>
+    <li>vlastní zkušenost,</li>
+    <li>technickou připomínku k webu.</li>
+  </ul>
+</ContentLayout>

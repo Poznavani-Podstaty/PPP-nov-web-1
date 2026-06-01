@@ -1,0 +1,37 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import QuoteCard from "@components/QuoteCard.astro";
+import ContentFilters from "@components/ContentFilters.astro";
+import { topicLabels } from "@data/siteConfig";
+
+const quotes = (await getCollection("quotes")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const topicOptions = [...new Set(quotes.flatMap((quote) => quote.data.topics))]
+  .map((slug) => ({ value: slug, label: topicLabels[slug] || slug }))
+  .sort((a, b) => a.label.localeCompare(b.label, "cs"));
+---
+
+<BaseLayout
+  title="Citáty"
+  description="Archiv citátů a krátkých myšlenek PPP se souvislostmi."
+>
+  <section class="border-b border-line bg-white/40">
+    <div class="mx-auto max-w-7xl px-5 py-12 md:py-16">
+      <p class="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-gold">Krátké myšlenky</p>
+      <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Citáty</h1>
+      <p class="mt-6 max-w-3xl text-lg leading-8 text-ink/75">
+        Krátké formulace, ke kterým se dá vracet. Každý citát má vlastní souvislosti a odkazy na navazující přednášky.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 py-12">
+    <ContentFilters
+      searchPlaceholder="Hledat citát, téma nebo autora…"
+      topics={topicOptions}
+    />
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {quotes.map((quote) => <QuoteCard quote={quote} />)}
+    </div>
+  </section>
+</BaseLayout>

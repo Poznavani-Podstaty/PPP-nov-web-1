@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --focus: #b88a3b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-ink antialiased;
+}
+
+::selection {
+  background: #f1dfc2;
+  color: #162033;
+}
+
+a {
+  @apply underline-offset-4;
+}
+
+a:hover {
+  @apply text-gold;
+}
+
+.prose-ppp {
+  @apply prose prose-lg max-w-none prose-headings:text-ink prose-p:text-ink/90 prose-a:text-blue prose-strong:text-ink prose-blockquote:border-gold prose-blockquote:bg-white/50 prose-blockquote:px-6 prose-blockquote:py-2 prose-blockquote:rounded-2xl;
+}
+
+.focus-ring {
+  @apply focus:outline-none focus-visible:ring-4 focus-visible:ring-gold/30 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+}
+
+.card {
+  @apply rounded-3xl border border-line bg-white/70 shadow-soft backdrop-blur;
+}
+
+.tag {
+  @apply inline-flex items-center rounded-full border border-line bg-white/70 px-3 py-1 text-sm text-ink/80;
+}
+
+.btn-primary {
+  @apply focus-ring inline-flex items-center justify-center rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white no-underline transition hover:bg-blue hover:text-white;
+}
+
+.btn-secondary {
+  @apply focus-ring inline-flex items-center justify-center rounded-full border border-line bg-white/80 px-5 py-3 text-sm font-semibold text-ink no-underline transition hover:border-gold hover:text-ink;
+}
+
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:text-ink focus:shadow-soft;
+}

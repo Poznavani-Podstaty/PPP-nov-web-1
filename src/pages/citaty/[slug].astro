@@ -1,0 +1,70 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import TopicPills from "@components/TopicPills.astro";
+import LectureCard from "@components/LectureCard.astro";
+import { formatDate } from "@lib/format";
+
+export async function getStaticPaths() {
+  const quotes = await getCollection("quotes");
+  return quotes.map((quote) => ({
+    params: { slug: quote.data.slug },
+    props: { quote }
+  }));
+}
+
+const { quote } = Astro.props;
+const { Content } = await quote.render();
+const lectures = await getCollection("lectures");
+const relatedLectures = lectures.filter((lecture) => quote.data.relatedLectureSlugs.includes(lecture.data.slug));
+---
+
+<BaseLayout title={quote.data.title} description={quote.data.quoteText}>
+  <section class="border-b border-line bg-white/40">
+    <div class="mx-auto max-w-4xl px-5 py-12 md:py-16">
+      <p class="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-gold">
+        Citát {quote.data.number ? `#${quote.data.number}` : ""}
+      </p>
+      <h1 class="sr-only">{quote.data.title}</h1>
+      <blockquote class="font-serif text-4xl leading-tight md:text-6xl">
+        „{quote.data.quoteText}“
+      </blockquote>
+      <p class="mt-6 text-ink/65">— {quote.data.author}, {formatDate(quote.data.date)}</p>
+      <div class="mt-6">
+        <TopicPills topics={quote.data.topics} />
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-5 py-12">
+    {quote.data.contextPoints.length > 0 && (
+      <div class="card mb-10 p-6">
+        <h2 class="text-2xl font-bold">Souvislosti</h2>
+        <ul class="mt-4 grid gap-3">
+          {quote.data.contextPoints.map((point) => (
+            <li class="rounded-2xl bg-paper p-4">{point}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <article class="prose-ppp">
+      <Content />
+    </article>
+
+    {relatedLectures.length > 0 && (
+      <section class="mt-14">
+        <h2 class="text-3xl font-bold">Související přednášky</h2>
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          {relatedLectures.map((lecture) => <LectureCard lecture={lecture} />)}
+        </div>
+      </section>
+    )}
+
+    <div class="card mt-12 p-6">
+      <h2 class="text-2xl font-bold">Chceš citát rozporovat nebo doplnit?</h2>
+      <p class="mt-3 text-ink/70">Pošli reakci. Dobrá otázka může být začátkem dalšího textu nebo přednášky.</p>
+      <a href="/kontakt/" class="btn-primary mt-5">Napsat reakci</a>
+    </div>
+  </section>
+</BaseLayout>

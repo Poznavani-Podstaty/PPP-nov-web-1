@@ -1,0 +1,31 @@
+---
+import { formatDate } from "@lib/format";
+import TopicPills from "@components/TopicPills.astro";
+
+interface Props {
+  quote: any;
+}
+const { quote } = Astro.props;
+const data = quote.data;
+---
+
+<article
+  class="card group flex h-full flex-col p-6"
+  data-card
+  data-title={data.title.toLowerCase()}
+  data-summary={data.quoteText.toLowerCase()}
+  data-topics={data.topics.join(" ")}
+>
+  <div class="flex items-center justify-between gap-3">
+    <span class="rounded-full bg-goldSoft px-3 py-1 text-xs font-semibold text-ink">Citát {data.number ? `#${data.number}` : ""}</span>
+    <span class="text-xs text-ink/55">{formatDate(data.date)}</span>
+  </div>
+  <blockquote class="mt-5 flex-1 font-serif text-2xl leading-snug text-ink">
+    „{data.quoteText}“
+  </blockquote>
+  <p class="mt-4 text-sm text-ink/60">— {data.author}</p>
+  <div class="mt-5">
+    <TopicPills topics={data.topics} />
+  </div>
+  <a href={`/citaty/${data.slug}/`} class="mt-5 font-semibold no-underline text-blue hover:text-gold">Otevřít souvislosti →</a>
+</article>

@@ -1,0 +1,28 @@
+---
+import { getYouTubeId } from "@lib/format";
+
+interface Props {
+  url?: string;
+  title: string;
+}
+const { url, title } = Astro.props;
+const id = getYouTubeId(url);
+---
+
+{ id ? (
+  <div class="overflow-hidden rounded-3xl border border-line bg-black shadow-soft">
+    <iframe
+      class="aspect-video w-full"
+      src={`https://www.youtube-nocookie.com/embed/${id}`}
+      title={title}
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+    ></iframe>
+  </div>
+) : (
+  <div class="rounded-3xl border border-line bg-white/70 p-6">
+    <p class="font-semibold">Video zatím není vložené.</p>
+    <p class="mt-2 text-ink/70">Doplň do obsahu pole <code>youtubeUrl</code> s odkazem na konkrétní YouTube video.</p>
+  </div>
+)}

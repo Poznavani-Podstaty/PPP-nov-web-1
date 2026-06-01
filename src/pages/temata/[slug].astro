@@ -1,0 +1,56 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import LectureCard from "@components/LectureCard.astro";
+import QuoteCard from "@components/QuoteCard.astro";
+
+export async function getStaticPaths() {
+  const topics = await getCollection("topics");
+  return topics.map((topic) => ({
+    params: { slug: topic.data.slug },
+    props: { topic }
+  }));
+}
+
+const { topic } = Astro.props;
+const { Content } = await topic.render();
+const lectures = await getCollection("lectures");
+const quotes = await getCollection("quotes");
+
+const relatedLectures = lectures.filter((lecture) => lecture.data.topics.includes(topic.data.slug));
+const relatedQuotes = quotes.filter((quote) => quote.data.topics.includes(topic.data.slug));
+---
+
+<BaseLayout title={topic.data.title} description={topic.data.description}>
+  <section class="border-b border-line bg-white/40">
+    <div class="mx-auto max-w-5xl px-5 py-12 md:py-16">
+      <p class="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-gold">Téma</p>
+      <h1 class="text-4xl font-bold tracking-tight md:text-6xl">{topic.data.title}</h1>
+      <p class="mt-6 max-w-3xl text-lg leading-8 text-ink/75">{topic.data.description}</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-5 py-12">
+    <article class="prose-ppp">
+      <Content />
+    </article>
+
+    {relatedLectures.length > 0 && (
+      <section class="mt-14">
+        <h2 class="text-3xl font-bold">Přednášky k tématu</h2>
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          {relatedLectures.map((lecture) => <LectureCard lecture={lecture} />)}
+        </div>
+      </section>
+    )}
+
+    {relatedQuotes.length > 0 && (
+      <section class="mt-14">
+        <h2 class="text-3xl font-bold">Citáty k tématu</h2>
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          {relatedQuotes.map((quote) => <QuoteCard quote={quote} />)}
+        </div>
+      </section>
+    )}
+  </section>
+</BaseLayout>
